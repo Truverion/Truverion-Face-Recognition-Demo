@@ -1,4 +1,33 @@
-# TRUVERION — Face Recognition Demo
+# Truverion Face Recognition SDK for Linux
+
+**Compare two face images with the Truverion SDK.** Use the Streamlit demo to inspect an interactive match, or send the same 1:1 comparison through the FastAPI service.
+
+[🌐 Website](https://truverion.tech) · [📚 Developer docs](https://docs.truverion.tech) · [⚙️ Installation](#2-install) · [🔌 API endpoints](#6-api-endpoints)
+
+## ✅ What you can try
+
+- **1:1 face matching** with a similarity score, an adjustable threshold, and a match decision.
+- **Face detection** with bounding boxes for the reference and comparison images.
+- **REST integration** with multipart and Base64 examples and an importable [Postman collection](postman/Truverion-Face-Recognition.postman_collection.json).
+
+## 🖥️ Streamlit demo
+
+**Choose two images.** Upload files, capture images with the camera, or choose photos from the sample gallery.
+
+![Streamlit image selection with reference and comparison panels](assets/streamlit-image-selection.webp)
+
+**Review the match.** The example shows a similarity score of **0.8988** against a threshold of **0.67**, with a **Same person** result and detection boxes for both images.
+
+![Streamlit match result with similarity score and face detection boxes](assets/streamlit-match-result.webp)
+
+## 🔌 Postman API demo
+
+Send two files as multipart form data to `POST /api/compare_face` using the fields `image1` and `image2`. The example shows an HTTP 200 response with a `SAME PERSON` decision.
+
+![Postman multipart face comparison request and JSON response](assets/postman-compare-face.webp)
+
+## 🛠️ Linux setup and integration
+
 
 A branded developer playground and REST API for the existing Linux 1:1 face-recognition SDK. The Streamlit UI and FastAPI service use the same native recognition SDK.
 
