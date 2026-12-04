@@ -13,7 +13,7 @@
 
 ## Quick start
 
-1. Prepare Ubuntu 20.04 or 22.04 and place your authorized SDK engine and runtime dependencies in the [required project paths](#1-platform-and-vendor-sdk).
+1. On Ubuntu 20.04 or 22.04, [download the Face Recognition SDK engine](https://drive.google.com/file/d/1FfXKyQv11r0zkSz8gTsyf3C8sSrHcyPx/view?usp=sharing) and extract it into the project root. Check the [required project paths](#1-platform-and-vendor-sdk).
 2. Run the [installer](#2-install) and [configure your SDK license](#3-license-setup).
 3. Start either demo using the table above, or run `./run_all.sh` to start both.
 
@@ -69,7 +69,7 @@ Truverion-Face-Recognition-Demo/
 
 For Linux setup, allow Ubuntu 20.04 or 22.04, 8 CPU cores, 8 GB RAM and 8 GB disk. The documented face recognition SDK supports C++/Python, single-face detection and 512 Float32 feature extraction. That face-recognition SDK guide lists no liveness detection feature.
 
-Obtain the Truverion Face Recognition SDK archive (`face-recognition_engine.zip`) with your SDK distribution and extract it into the project root. Confirm these paths exist:
+[Download the Face Recognition SDK engine archive](https://drive.google.com/file/d/1FfXKyQv11r0zkSz8gTsyf3C8sSrHcyPx/view?usp=sharing) from Google Drive and extract it into the project root. Confirm these paths exist:
 
 ```text
 engine/header.py
