@@ -1,0 +1,66 @@
+{
+  "info": {
+    "name": "Truverion Face Recognition API",
+    "description": "Postman collection for the Truverion FastAPI service.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Compare faces (multipart)",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "image1",
+              "type": "file",
+              "src": ""
+            },
+            {
+              "key": "image2",
+              "type": "file",
+              "src": ""
+            },
+            {
+              "key": "threshold",
+              "value": "0.67",
+              "type": "text"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/api/compare_face"
+      }
+    },
+    {
+      "name": "Compare faces (base64)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"image1\": \"{{image1Base64}}\",\n  \"image2\": \"{{image2Base64}}\",\n  \"threshold\": 0.67\n}"
+        },
+        "url": "{{baseUrl}}/api/compare_face_base64"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    }
+  ]
+}
