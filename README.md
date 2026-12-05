@@ -4,6 +4,8 @@
 
 [⬇️ Download Linux SDK engine](https://drive.google.com/file/d/1FfXKyQv11r0zkSz8gTsyf3C8sSrHcyPx/view?usp=sharing) · [📚 Developer documentation](https://docs.truverion.tech) · [✉️ SDK and licensing support](mailto:contact@truverion.tech)
 
+[Quick start](#quick-start) · [API reference](#6-api-endpoints)
+
 ## Demo options
 
 | Demo | Use it to | Local address |
@@ -12,6 +14,13 @@
 | 🔌 **FastAPI + Postman** | Submit two files or Base64 images and inspect the JSON response. | [localhost:8000/docs](http://localhost:8000/docs) |
 
 ## Quick start
+
+Clone the public demo repository and enter the project directory:
+
+```bash
+git clone https://github.com/Truverion/Truverion-Face-Recognition-Demo.git
+cd Truverion-Face-Recognition-Demo
+```
 
 1. On Ubuntu 20.04 or 22.04, [download the Face Recognition SDK engine](https://drive.google.com/file/d/1FfXKyQv11r0zkSz8gTsyf3C8sSrHcyPx/view?usp=sharing) and extract it into the project root. Check the [required project paths](#1-platform-and-vendor-sdk).
 2. Run the [installer](#2-install) and [configure your SDK license](#3-license-setup).
