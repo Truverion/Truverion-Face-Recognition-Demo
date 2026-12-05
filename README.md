@@ -1,69 +1,26 @@
 # Truverion Face Recognition SDK
 
-**Linux demo for 1:1 face verification.** Compare a reference image with a second image, inspect the similarity score and match decision, and review the detected face in each image. Streamlit and FastAPI use the same native SDK on Linux.
+**Linux developer demo for 1:1 face verification.** Compare a reference image with a second image and inspect the similarity score, match decision, and detected face in each image. Streamlit and FastAPI use the same native SDK.
 
-[📚 Developer documentation](https://docs.truverion.tech) · [🌐 Truverion website](https://truverion.tech) · [✉️ SDK and licensing support](mailto:contact@truverion.tech)
+[⬇️ Download Linux SDK engine](https://drive.google.com/file/d/1FfXKyQv11r0zkSz8gTsyf3C8sSrHcyPx/view?usp=sharing) · [📚 Developer documentation](https://docs.truverion.tech) · [✉️ SDK and licensing support](mailto:contact@truverion.tech)
 
 ## Demo options
 
-| Demo | What you can do | Run on Linux |
+| Demo | Use it to | Local address |
 | :--- | :--- | :--- |
-| 🖥️ **Streamlit** | Upload two photos, use the camera, or choose samples. Inspect the match decision, similarity score, and detection boxes. | [`./run_all.sh -s`](#4-run-streamlit) |
-| 🔌 **FastAPI + Postman** | Send two files or Base64 images to the API and inspect the JSON response. | [`./run_all.sh -f`](#5-run-fastapi) · [Postman collection](postman/Truverion-Face-Recognition.postman_collection.json) |
+| 🖥️ **Streamlit** | Upload two photos, use the camera, or choose samples. Review the match decision, score, and face boxes. | [localhost:8501](http://localhost:8501) |
+| 🔌 **FastAPI + Postman** | Submit two files or Base64 images and inspect the JSON response. | [localhost:8000/docs](http://localhost:8000/docs) |
 
 ## Quick start
 
 1. On Ubuntu 20.04 or 22.04, [download the Face Recognition SDK engine](https://drive.google.com/file/d/1FfXKyQv11r0zkSz8gTsyf3C8sSrHcyPx/view?usp=sharing) and extract it into the project root. Check the [required project paths](#1-platform-and-vendor-sdk).
 2. Run the [installer](#2-install) and [configure your SDK license](#3-license-setup).
-3. Start either demo using the table above, or run `./run_all.sh` to start both.
+3. From the project root, choose a demo to run. Use `./run_all.sh` to start both.
 
-## Demo walkthrough
-
-### 🖥️ Streamlit · Select and compare images
-
-Choose a reference and comparison image. The demo accepts uploads, camera captures, and sample photos.
-
-![Streamlit image selection with reference and comparison panels](assets/streamlit-image-selection.webp)
-
-The example returns **Same person** with a similarity score of **0.8988** and a matching threshold of **0.67**. The result also shows the detected face in each image.
-
-![Streamlit match result with similarity score and face detection boxes](assets/streamlit-match-result.webp)
-
-### 🔌 Postman · Send a face comparison request
-
-Import the [Postman collection](postman/Truverion-Face-Recognition.postman_collection.json) and set `baseUrl` to `http://127.0.0.1:8000`. Send `POST /api/compare_face` with two multipart file fields, `image1` and `image2`. The example shows an HTTP 200 response with a `SAME PERSON` decision.
-
-![Postman multipart face comparison request and JSON response](assets/postman-compare-face.webp)
-
-## Linux setup and integration
-
-## Project structure
-
-```text
-Truverion-Face-Recognition-Demo/
-├── streamlit/                 # Streamlit demo UI
-├── api/                       # FastAPI REST service
-├── truverion_sdk/             # Shared SDK adapter and image helpers
-├── examples/                  # Original ten example images
-├── assets/                    # Truverion logo and browser icon
-├── postman/                   # Postman collection
-├── tests/                     # Image handling checks
-├── engine/                    # Vendor SDK archive (install separately)
-├── dependency/                # Vendor runtime libraries (install separately)
-├── install.sh
-├── requirements.txt
-└── run_all.sh
-```
-
-
-## Streamlit interface
-
-- Reference and comparison panels show upload and camera capture together.
-- Sample photos remain available as clickable thumbnails.
-- Selected image preview is on the left; filename, dimensions, size, format, and readiness are on the right.
-- Small sample images are enlarged for display without changing the original image bytes used for recognition.
-- The four SDK/runtime status cards share a consistent height and alignment.
-- Camera image quality depends on the browser-selected camera and lighting. The app does not apply synthetic image enhancement to biometric inputs.
+   ```bash
+   ./run_all.sh -s  # Streamlit
+   ./run_all.sh -f  # FastAPI
+   ```
 
 ## 1. Platform and vendor SDK
 
@@ -105,6 +62,24 @@ export FR_LICENSE_KEY="YOUR_AUTHORIZED_LICENSE_KEY"
 ```
 
 Offline license: place your authorized `license.txt` in the project root. The license is not included in this archive. Do not commit or share license credentials.
+
+## Demo walkthrough
+
+### Streamlit
+
+Choose a reference and comparison image. The demo accepts uploads, camera captures, and sample photos.
+
+![Streamlit image selection with reference and comparison panels](assets/streamlit-image-selection.webp)
+
+The example returns **Same person** with a similarity score of **0.8988** and a matching threshold of **0.67**. The result also shows the detected face in each image.
+
+![Streamlit match result with similarity score and face detection boxes](assets/streamlit-match-result.webp)
+
+### FastAPI with Postman
+
+Import the [Postman collection](postman/Truverion-Face-Recognition.postman_collection.json) and set `baseUrl` to `http://127.0.0.1:8000`. Send `POST /api/compare_face` with two multipart file fields, `image1` and `image2`. The example shows an HTTP 200 response with a `SAME PERSON` decision.
+
+![Postman multipart face comparison request and JSON response](assets/postman-compare-face.webp)
 
 ## 4. Run Streamlit
 
@@ -152,6 +127,33 @@ The response preserves the original Flask demo's `{status, data}` envelope and `
 
 Import `postman/Truverion-Face-Recognition.postman_collection.json`. Set `baseUrl` to `http://127.0.0.1:8000`; select two files for the multipart request.
 
+## Project structure
+
+```text
+Truverion-Face-Recognition-Demo/
+├── streamlit/                 # Streamlit demo UI
+├── api/                       # FastAPI REST service
+├── truverion_sdk/             # Shared SDK adapter and image helpers
+├── examples/                  # Original ten example images
+├── assets/                    # Truverion logo and browser icon
+├── postman/                   # Postman collection
+├── tests/                     # Image handling checks
+├── engine/                    # Vendor SDK archive (install separately)
+├── dependency/                # Vendor runtime libraries (install separately)
+├── install.sh
+├── requirements.txt
+└── run_all.sh
+```
+
+## Streamlit interface
+
+- Reference and comparison panels show upload and camera capture together.
+- Sample photos remain available as clickable thumbnails.
+- Selected image preview is on the left; filename, dimensions, size, format, and readiness are on the right.
+- Small sample images are enlarged for display without changing the original image bytes used for recognition.
+- The four SDK/runtime status cards share a consistent height and alignment.
+- Camera image quality depends on the browser-selected camera and lighting. The app does not apply synthetic image enhancement to biometric inputs.
+
 ## 8. Design and implementation notes
 
 - The new TRUVERION identity applies to the demo and API documentation. Required vendor attribution and SDK license terms must still be respected.
@@ -173,7 +175,6 @@ Import `postman/Truverion-Face-Recognition.postman_collection.json`. Set `baseUr
 
 **SDK unavailable in the UI or API** — Inspect the Streamlit setup expander or `GET /health`. The app shell is usable without the proprietary SDK, but actual comparison is intentionally unavailable.
 
-
 ## Example image gallery
 
 The Streamlit comparison screen presents sample images as visual thumbnail cards:
@@ -183,3 +184,5 @@ The Streamlit comparison screen presents sample images as visual thumbnail cards
 Choose a photo by clicking directly on its thumbnail; there is no separate “Use photo” button or filename dropdown. Each input panel supports three ways to provide an image: upload a local file, open the camera capture dialog, or click a sample thumbnail. Upload and camera actions are presented together in one compact input row. The camera is represented by a compact camera-icon button and opens a focused capture dialog only when selected, keeping the main selection panel uncluttered. Browser camera access normally requires localhost or an HTTPS deployment, plus permission from the user. The captured image follows the same comparison path as an uploaded file.
 
 Images with different resolutions and aspect ratios are supported. The original pixel data and resolution are retained for recognition; only the on-screen preview is fitted proportionally into a consistent 4:3 display area. This avoids stretching or cropping source images and keeps both result panels aligned. EXIF orientation is applied during decoding so phone photos display in the expected orientation. Face bounding boxes are drawn against the original image coordinates before the display-only fit. Face crop thumbnails use a padded square preview.
+
+[Truverion website](https://truverion.tech)
