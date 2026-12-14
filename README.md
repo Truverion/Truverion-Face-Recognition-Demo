@@ -8,7 +8,9 @@ Compare two face images and review the similarity score and match decision.
 
 **[Truverion-Face-Recognition-Demo.zip](https://drive.google.com/file/d/1sd7iBvPSXI8rh76HvRJTJ7FPrYtl6djW/view?usp=sharing)**
 
-Extract the ZIP and follow the setup steps below for Linux.
+This link opens the runnable project ZIP for Linux. GitHub’s **Code → Download ZIP** downloads the README and its images. If Drive asks for access, [contact Truverion](mailto:contact@truverion.tech) with the ZIP filename.
+
+Extract the project ZIP and follow the [setup instructions](#setup).
 
 [Platform guide](https://docs.truverion.tech/face-biometrics/face-recognition-sdk/desktop-and-server/linux/sample-application) · [Requirements](#requirements) · [Setup](#setup) · [Walkthrough](#walkthrough) · [Support](#contact--support)
 
