@@ -4,9 +4,11 @@
 
 Compare two face images and review their similarity score.
 
-## Demo status
+## Download the demo
 
-The replacement Linux sample is pending upload. This branch currently contains the README. For SDK setup and integration guides, see the [Developer documentation](https://docs.truverion.tech).
+[Truverion-Face-Recognition-Demo.zip](https://drive.google.com/file/d/1sd7iBvPSXI8rh76HvRJTJ7FPrYtl6djW/view?usp=sharing)
+
+For SDK setup and integration guides, see the [Developer documentation](https://docs.truverion.tech).
 
 ## Demo walkthrough
 
