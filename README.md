@@ -1,19 +1,71 @@
 <img src="assets/truverion-logo.svg" alt="Truverion" width="240">
 
-# Truverion Face Recognition for Linux
+# Face Recognition for Linux
 
-Compare two face images and review their similarity score.
+Compare two face images and review the similarity score and match decision.
+
+[GitBook guide](https://docs.truverion.tech/face-biometrics/face-recognition-sdk/desktop-and-server/linux/sample-application) · [Requirements](#requirements) · [Setup](#setup) · [Sample application](#sample-application) · [Contact & Support](#contact--support)
 
 ## Download the demo
 
 [Truverion-Face-Recognition-Demo.zip](https://drive.google.com/file/d/1sd7iBvPSXI8rh76HvRJTJ7FPrYtl6djW/view?usp=sharing)
 
-For SDK setup and integration guides, see the [Developer documentation](https://docs.truverion.tech).
+## Features
 
-## Demo walkthrough
+- Streamlit interface for trying the workflow with sample inputs.
+- FastAPI service with interactive documentation and a health endpoint.
+- Native SDK setup and hardware ID lookup for offline licensing.
+
+## Requirements
+
+- Ubuntu 22.04, sudo access for installation, and network access for system and Python packages.
+- Matching native SDK files and a license valid for the target machine.
+
+## Setup
+
+### Add the native SDK
+
+Extract the demo ZIP. From the extracted project folder, add the matching `engine/` and `dependency/` directories. `engine/header.py`, `engine/bin/`, `dependency/openvino/`, and the Ubuntu-specific `libimutils` file.
+
+### Install and activate
+
+```bash
+chmod +x install.sh run_all.sh
+./install.sh
+./run_all.sh --hwid
+```
+
+Run the installer as your regular user with sudo available. It creates a project-local `.venv`. Create that environment on the destination device if you move the demo to a new machine.
+
+Use the hardware ID to request an offline license, then save the issued `license.txt` beside `run_all.sh`. For online activation, set `FR_LICENSE_KEY` in the launch terminal. `-h` is also accepted. Run `./run_all.sh --check-sdk` to verify loading and activation.
+
+## Sample application
+
+| Mode | Command | Open locally |
+| --- | --- | --- |
+| Streamlit | `./run_all.sh -s` | [localhost:8501](http://127.0.0.1:8501) |
+| FastAPI | `./run_all.sh -f` | [localhost:8000/docs](http://127.0.0.1:8000/docs) |
+
+Run `./run_all.sh` to start both services. The entry points are `streamlit/app.py` and `fastapi/app.py`.
+
+Upload or capture two face images, then compare them. FastAPI provides `POST /api/compare_face` and `POST /api/compare_face_base64`.
+
+### Walkthrough
 
 ![Postman compare face](assets/postman-compare-face.webp)
 
 ![Streamlit image selection](assets/streamlit-image-selection.webp)
 
 ![Streamlit match result](assets/streamlit-match-result.webp)
+
+## Troubleshooting
+
+- **Python cannot start after moving the demo.** Move the copied `.venv` aside and run `./install.sh` in the extracted project on the destination machine.
+- **SDK activation fails.** Confirm the license matches the target device and that the launch terminal has the intended license configuration.
+- **Native SDK fails to load.** If OpenVINO reports `file too short` or a library is missing, re-extract the matching SDK on Linux so symbolic links are preserved, then rerun the installer.
+
+## Contact & Support
+
+[🌐 Website](https://truverion.tech) · [LinkedIn](https://www.linkedin.com/company/truverion) · [Facebook](https://www.facebook.com/share/1FbpXN8z6x/) · [X](https://x.com/Truverion)
+
+[✉️ Email](mailto:contact@truverion.tech) · [WhatsApp](https://wa.me/17062541372) · [Telegram](https://t.me/truverion) · [Support guide](https://docs.truverion.tech/resources-and-support/contact-and-support)
