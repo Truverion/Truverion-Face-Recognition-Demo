@@ -1,8 +1,12 @@
 <img src="assets/truverion-logo.svg" alt="Truverion" width="240">
 
-# Face Recognition for Linux
+# Face Recognition SDK for Linux
 
-Compare two face images and review the similarity score and match decision.
+Truverion Face Recognition SDK for Linux provides offline facial recognition, 1:1 face verification and face matching for identity verification applications.
+
+Compare two facial images, calculate similarity scores and evaluate match results through the included Streamlit interface or FastAPI service.
+
+[Face Recognition SDK](https://truverion.tech/face-recognition-sdk/) · [Online Demo](https://truverion.tech/face-verification-lab/) · [Developer Documentation](https://docs.truverion.tech/face-biometrics/face-recognition-sdk)
 
 ## Download the demo
 
@@ -15,9 +19,14 @@ Demo downloads are available by request.
 
 ## Features
 
-- Streamlit interface for trying the workflow with sample inputs.
-- FastAPI service with interactive documentation and a health endpoint.
-- Native SDK setup and hardware ID lookup for offline licensing.
+- 1:1 face verification and facial matching
+- Face similarity scoring and match decisions
+- Offline face recognition processing
+- On-premises deployment
+- Python integration
+- Streamlit demonstration interface
+- FastAPI REST endpoints
+- Hardware-based offline license activation
 
 ## Requirements
 
@@ -66,6 +75,18 @@ Upload or capture two face images, then compare them. FastAPI provides `POST /ap
 - **Python cannot start after moving the demo.** Move the copied `.venv` aside and run `./install.sh` in the extracted project on the destination machine.
 - **SDK activation fails.** Confirm the license matches the target device and that `license.txt` is beside `run_all.sh`.
 - **Native SDK fails to load.** If OpenVINO reports `file too short` or a library is missing, re-extract the matching SDK on Linux so symbolic links are preserved, then rerun the installer.
+
+## Licensing and Evaluation
+
+The Truverion Face Recognition SDK is available for evaluation and commercial deployment.
+
+- 30-day free evaluation license
+- Perpetual commercial license
+- One-time payment
+- Unlimited verification within licensed deployments
+- No per-verification fees
+
+[View Pricing and Licensing](https://truverion.tech/pricing/) · [Request a Free Trial](https://truverion.tech/contact-us/)
 
 ## Contact & Support
 
