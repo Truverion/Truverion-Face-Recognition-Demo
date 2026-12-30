@@ -3,13 +3,13 @@
   <img src="assets/truverion-logo.svg" alt="Truverion" width="240">
 </picture>
 
-# Face Recognition SDK for Linux
+# Face Recognition SDK for Linux with Python and FastAPI
 
-Truverion Face Recognition SDK for Linux provides offline facial recognition, 1:1 face verification and face matching for identity verification applications.
+Compare two portraits offline with Truverion’s Linux SDK for 1:1 face verification. Use a selfie and a reference portrait to check whether the similarity score meets the configured matching rule.
 
-Compare two facial images, calculate similarity scores and evaluate match results through the included Streamlit interface or FastAPI service.
+Try a pair in Streamlit or send the images to the local FastAPI service. For a complete onboarding example, see [how to match a selfie to an ID portrait](https://docs.truverion.tech/build-a-workflow/match-a-selfie-to-an-id-portrait).
 
-[Face Recognition SDK](https://truverion.tech/face-recognition-sdk/) · [Online Demo](https://truverion.tech/face-verification-lab/) · [Developer Documentation](https://docs.truverion.tech/face-biometrics/face-recognition-sdk)
+[Face Recognition SDK](https://truverion.tech/face-recognition-sdk/) · [Face Verification Lab](https://truverion.tech/face-verification-lab/) · [Linux Face Recognition API](https://docs.truverion.tech/face-biometrics/face-recognition-sdk/desktop-and-server/linux/api-reference)
 
 ## Download the demo
 
