@@ -1,4 +1,7 @@
-<img src="assets/truverion-logo.svg" alt="Truverion" width="240">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Truverion/.github/c2adb4bb4ab4314185fb13701be2771d1ad6f2c1/profile/assets/truverion-logo-dark.svg">
+  <img src="assets/truverion-logo.svg" alt="Truverion" width="240">
+</picture>
 
 # Face Recognition SDK for Linux
 
@@ -37,7 +40,7 @@ Demo downloads are available by request.
 
 ### Add the native SDK
 
-Extract the demo ZIP. From the extracted project folder, add the matching `engine/` and `dependency/` directories. `engine/header.py`, `engine/bin/`, `dependency/openvino/`, and the Ubuntu-specific `libimutils` file.
+Extract the ZIP. Place the matching `engine/` and `dependency/` folders beside `run_all.sh`. Check that `engine/header.py`, `engine/bin/`, `dependency/openvino/`, and the Ubuntu-specific `libimutils` library are present.
 
 ### Install and activate
 
@@ -64,7 +67,9 @@ Upload or capture two face images, then compare them. FastAPI provides `POST /ap
 
 ### Walkthrough
 
-![Postman compare face](assets/postman-compare-face.webp)
+For local testing, send `POST http://127.0.0.1:8000/api/compare_face`. Use this loopback address in place of `0.0.0.0` shown in Postman.
+
+![Face comparison request and response in Postman](assets/postman-compare-face.webp)
 
 ![Streamlit image selection](assets/streamlit-image-selection.webp)
 
@@ -75,6 +80,10 @@ Upload or capture two face images, then compare them. FastAPI provides `POST /ap
 - **Python cannot start after moving the demo.** Move the copied `.venv` aside and run `./install.sh` in the extracted project on the destination machine.
 - **SDK activation fails.** Confirm the license matches the target device and that `license.txt` is beside `run_all.sh`.
 - **Native SDK fails to load.** If OpenVINO reports `file too short` or a library is missing, re-extract the matching SDK on Linux so symbolic links are preserved, then rerun the installer.
+
+## Related Linux demos
+
+Use [Face Liveness Detection](https://github.com/Truverion/Truverion-Face-Liveness-Detection-Demo) to check for presentation attacks before comparing two portraits. To search an enrolled gallery, see [1:N Face Identification](https://github.com/Truverion/Truverion-Face-Identification-Demo).
 
 ## Licensing and Evaluation
 
